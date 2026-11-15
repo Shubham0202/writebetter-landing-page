@@ -59,7 +59,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "Is my text stored or shared?",
     answer: [
       "Your text is never stored. WriteBetter has no server of its own, no account and no analytics or tracking.",
-      "Text leaves your computer only when you turn on the online grammar check or ask for an AI rewrite, and then it goes straight to LanguageTool or the AI provider you chose. Their own privacy policies apply.",
+      "Text leaves your computer only when you press Fix Grammar or Fix Everything in the popup while Online grammar check is on, which it is by default, or when you ask for an AI rewrite. It then goes straight to LanguageTool or the AI provider you chose. Their own privacy policies apply.",
     ],
   },
   {

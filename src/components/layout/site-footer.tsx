@@ -1,5 +1,8 @@
+import Link from "next/link";
+
 import { Logo } from "@/components/shared/logo";
-import { LINKS, NAV_ITEMS, SITE_CONFIG } from "@/config/site";
+import { LINKS, NAV_ITEMS, ROUTES, SITE_CONFIG } from "@/config/site";
+import { POLICY_TITLE } from "@/content/privacy-policy";
 
 const FOOTER_COLUMNS = [
   { title: "Product", links: NAV_ITEMS },
@@ -7,7 +10,7 @@ const FOOTER_COLUMNS = [
     title: "Project",
     links: [
       { label: "GitHub", href: LINKS.repository },
-      { label: "Privacy Policy", href: LINKS.privacyPolicy },
+      { label: POLICY_TITLE, href: ROUTES.privacyPolicy },
       { label: "Contact", href: LINKS.issues },
       { label: "License", href: LINKS.license },
     ],
@@ -32,12 +35,12 @@ export function SiteFooter() {
             <ul className="mt-4 flex flex-col gap-3">
               {column.links.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
                     className="rounded text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

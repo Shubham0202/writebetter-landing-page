@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
   description:
     "Improve your everyday writing with WriteBetter. Correct grammar, refine your tone, and turn ordinary messages into clear, polite, and professional communication.",
   metaDescription:
-    "WriteBetter is an open-source Chrome extension that fixes grammar and spelling and rewrites messages to sound polite and professional. Checks run on your computer.",
+    "WriteBetter is an open-source Chrome extension that fixes grammar and spelling and rewrites messages to sound polite and professional. Built-in checks run on your computer.",
   url: resolveSiteUrl(),
   locale: "en_US",
   extensionVersion: "0.1.0",
@@ -43,10 +43,16 @@ export const SITE_CONFIG = {
   ],
 } as const;
 
+export const ROUTES = {
+  home: "/",
+  privacyPolicy: "/privacy-policy",
+} as const;
+
+export type Route = (typeof ROUTES)[keyof typeof ROUTES];
+
 export const LINKS = {
   repository: REPOSITORY_URL,
   installGuide: `${REPOSITORY_URL}#-installation`,
-  privacyPolicy: `${REPOSITORY_URL}#-privacy-and-security`,
   issues: `${REPOSITORY_URL}/issues`,
   license: `${REPOSITORY_URL}/blob/main/LICENSE`,
   chromeWebStore: CHROME_WEB_STORE_URL,
@@ -74,11 +80,12 @@ export const SECTION_IDS = {
   faq: "faq",
 } as const;
 
+/** Root-relative, so the header and footer also work from pages other than the home page. */
 export const NAV_ITEMS = [
-  { label: "Features", href: `#${SECTION_IDS.features}` },
-  { label: "How It Works", href: `#${SECTION_IDS.howItWorks}` },
-  { label: "Privacy", href: `#${SECTION_IDS.privacy}` },
-  { label: "FAQ", href: `#${SECTION_IDS.faq}` },
+  { label: "Features", href: `${ROUTES.home}#${SECTION_IDS.features}` },
+  { label: "How It Works", href: `${ROUTES.home}#${SECTION_IDS.howItWorks}` },
+  { label: "Privacy", href: `${ROUTES.home}#${SECTION_IDS.privacy}` },
+  { label: "FAQ", href: `${ROUTES.home}#${SECTION_IDS.faq}` },
 ] as const;
 
 export const SUPPORTED_SITES = ["Gmail", "Google Chat", "WhatsApp Web", "LinkedIn", "Jira"] as const;

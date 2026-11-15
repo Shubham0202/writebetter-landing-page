@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Puzzle } from "lucide-react";
 
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -19,12 +20,12 @@ export function SiteHeader() {
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

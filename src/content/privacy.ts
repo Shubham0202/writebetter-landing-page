@@ -22,9 +22,12 @@ export type DataFlow = {
   dataSent: string;
 };
 
+export const DATA_FLOWS_INTRO =
+  "Only in these three cases, and each one starts with something you do. The first is on by default. The other two are off until you set them up.";
+
 export const DATA_FLOWS: DataFlow[] = [
   {
-    trigger: "You turn on Online grammar check in the popup, then press Fix Grammar or Fix Everything",
+    trigger: "Online grammar check is on in the popup, which it is by default, and you press Fix Grammar or Fix Everything",
     destination: "LanguageTool's public API",
     dataSent: "The text in the popup. LanguageTool also receives your IP address.",
   },
@@ -55,8 +58,9 @@ export const PERMISSIONS: Permission[] = [
     reason: "Shows the suggestion UI on a page once there is something to show, and registers sites you add.",
   },
   {
-    name: "localhost",
-    reason: "Lets the extension reach a LanguageTool server you run on your own computer.",
+    name: "Optional: localhost",
+    reason:
+      "Nothing is granted at install. Turning on your own LanguageTool server in Settings asks Chrome for access to it on this computer, and turning it off gives that access back.",
   },
   {
     name: "Built-in sites",

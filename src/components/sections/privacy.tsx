@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { ArrowRight, Cloud, HardDrive, KeyRound, Lock, type LucideIcon } from "lucide-react";
 
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { DataFlowList, PermissionList } from "@/components/sections/privacy-details";
-import { LINKS, SECTION_IDS } from "@/config/site";
+import { ROUTES, SECTION_IDS } from "@/config/site";
 import { LOCAL_PROCESSING, NEVER_WATCHED_FIELDS, STORED_LOCALLY } from "@/content/privacy";
 
 type PrivacyCard = {
@@ -24,8 +25,11 @@ const PRIVACY_CARDS: PrivacyCard[] = [
   {
     title: "Online only if you ask",
     icon: Cloud,
-    intro: "Two optional services, both off by default:",
-    items: ["LanguageTool's online grammar check", "AI rewriting with your own API key"],
+    intro: "Two online services, each used only when you press its button:",
+    items: [
+      "LanguageTool's online grammar check, on by default for Fix Grammar and Fix Everything in the popup",
+      "AI rewriting, off until you add your own API key",
+    ],
     footnote: "When you use one, that service's own privacy policy applies.",
   },
   {
@@ -42,7 +46,7 @@ export function Privacy() {
     <Section
       id={SECTION_IDS.privacy}
       eyebrow="Privacy and security"
-      title="Your words stay on your computer"
+      title="As you type, your words stay on your computer"
       description="WriteBetter has no server of its own, no account, and no analytics or tracking. Here is exactly what runs where."
       className="border-y border-border bg-card"
     >
@@ -80,13 +84,13 @@ export function Privacy() {
         <DataFlowList />
         <PermissionList />
 
-        <a
-          href={LINKS.privacyPolicy}
+        <Link
+          href={ROUTES.privacyPolicy}
           className="inline-flex w-fit items-center gap-1.5 self-center rounded-md text-sm font-semibold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          Read the full privacy and permissions details on GitHub
+          Read the full privacy policy
           <ArrowRight aria-hidden="true" className="size-4" />
-        </a>
+        </Link>
       </div>
     </Section>
   );

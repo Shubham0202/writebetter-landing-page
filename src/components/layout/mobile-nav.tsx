@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Menu, Puzzle } from "lucide-react";
 
 import { ButtonLink } from "@/components/shared/button-link";
@@ -31,13 +32,13 @@ export function MobileNav() {
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   onClick={closeMenu}
                   className="block rounded-lg px-3 py-3 text-base font-medium outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

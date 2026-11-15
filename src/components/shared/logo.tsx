@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { cn } from "cn";
 
-import { SITE_CONFIG } from "@/config/site";
+import { ROUTES, SITE_CONFIG } from "@/config/site";
 
 /** The extension's icon: a check on an indigo rounded square. */
 export function LogoMark({ className }: { className?: string }) {
@@ -21,8 +22,8 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <a
-      href="#top"
+    <Link
+      href={`${ROUTES.home}#top`}
       className={cn(
         "inline-flex items-center gap-2 rounded-lg text-[1.05rem] font-semibold tracking-tight text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
@@ -30,6 +31,6 @@ export function Logo({ className }: { className?: string }) {
     >
       <LogoMark />
       {SITE_CONFIG.name}
-    </a>
+    </Link>
   );
 }

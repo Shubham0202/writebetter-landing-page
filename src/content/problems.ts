@@ -14,7 +14,7 @@ export const PROBLEM_SOLUTIONS: ProblemSolution[] = [
     problemDetail: "Typos, missing capitals and wrong tenses slip into quick messages.",
     solution: "Fix Grammar",
     solutionDetail:
-      "Spelling, grammar, punctuation and tense are checked on your computer, and every change is shown before you accept it.",
+      "Built-in rules check spelling, grammar, punctuation and tense on your computer, and every change is shown before you accept it.",
     status: "available",
   },
   {
