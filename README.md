@@ -1,8 +1,11 @@
 # WriteBetter – Landing Page
 
-Marketing website for [WriteBetter](https://github.com/Shubham0202/WriteBetter), the Chrome extension that fixes grammar and helps messages sound polite and professional.
+Marketing website for [WriteBetter](https://github.com/Shubham0202/polite-writing-chrome-extension), the Chrome extension that fixes grammar and helps messages sound polite and professional.
 
 It is fully static: a home page (hero, problem and solution, features, how it works, before and after, privacy, screenshots, FAQ and a final call to action) and the extension's privacy policy at `/privacy-policy`.
+
+- Website: https://writebetter-landing-page.vercel.app/
+- Privacy policy: https://writebetter-landing-page.vercel.app/privacy-policy
 
 ## Tech stack
 
@@ -47,6 +50,18 @@ Everything that changes between deployments is in **`src/config/site.ts`**:
 | Pages | `ROUTES` | Paths of the home page and the privacy policy |
 | Navigation | `NAV_ITEMS` and `SECTION_IDS` | Section anchors used by the header, footer and sections. They start at the home page, so they also work from the privacy policy |
 
+### Privacy policy address
+
+The privacy policy's full URL is used outside this repository, so changing the domain or the `/privacy-policy` path breaks these links:
+
+| Where | What to update |
+|-------|----------------|
+| Chrome Web Store developer dashboard | **Privacy practices → Privacy policy URL** |
+| Extension Settings page | The link in `src/options/components/PrivacySummary.tsx` in the extension repository |
+| Extension README | The link in its "Privacy and security" section |
+
+If the address has to change, update all three. Then publish a new version of the extension, so its Settings page links to the new address.
+
 ## Editing content
 
 Page copy lives in `src/content/`, one file per section, separate from the components:
@@ -79,6 +94,18 @@ The content was written from the extension's own README and source code. Keep it
 2. In `src/content/gallery.ts`, import it and set the item's `image` to `{ src, alt }`, replacing `null`.
 
 Width and height come from the static import, and Next.js serves optimized sizes. The email formatting item stays a placeholder until that feature exists.
+
+### Logo and icons
+
+The logo is the extension's icon, drawn from `docs/writebetter-icon-dark.svg` in the extension repository.
+
+| File | What it is |
+|------|------------|
+| `src/components/shared/logo-artwork.tsx` | The logo as SVG. The header, footer, mockups and the social image all draw it from here |
+| `src/app/icon.png` | Favicon, 192×192. The tile fills the image and the corners are transparent |
+| `src/app/apple-icon.png` | Apple touch icon, 180×180, on a solid navy square, because iOS turns transparent corners black |
+
+When the extension's logo changes, update the shapes in `logo-artwork.tsx` and export both PNGs again from the SVG. Do not copy the extension's `public/icons/icon-128.png`: it carries the 16px padding the Chrome Web Store asks for, which makes a favicon look small in a browser tab.
 
 ## Project structure
 
@@ -126,7 +153,7 @@ src/
 
 - Skip link, landmark navigation, visible focus rings and keyboard-operable menu, tabs and FAQ
 - Scroll reveals and hover effects are reduced or turned off with `prefers-reduced-motion`
-- Interactive parts (mobile menu, before and after tabs, FAQ) are the only client components. The rest is server-rendered
+- Interactive parts (mobile menu, before and after tabs, FAQ) and the logo are the only client components. The rest is server-rendered. The logo is one so that every copy on a page gets its own gradient id
 - The word diff for Before and After runs on the server, so the browser only receives the tabs
 - Fonts load through `next/font`, and images through `next/image`
 - Links inside the site use `next/link`, so moving between the home page and the privacy policy does not reload the page. `data-scroll-behavior="smooth"` on `<html>` keeps in-page links smooth while a new page opens at the top straight away

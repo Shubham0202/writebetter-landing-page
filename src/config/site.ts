@@ -1,4 +1,4 @@
-const REPOSITORY_URL = "https://github.com/Shubham0202/WriteBetter";
+const REPOSITORY_URL = "https://github.com/Shubham0202/polite-writing-chrome-extension";
 
 /**
  * Set this to the listing URL once WriteBetter is published on the Chrome Web Store.

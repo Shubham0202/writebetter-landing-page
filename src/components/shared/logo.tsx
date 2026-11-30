@@ -1,23 +1,19 @@
+"use client";
+
+import { useId } from "react";
 import Link from "next/link";
 import { cn } from "cn";
 
+import { LogoArtwork } from "@/components/shared/logo-artwork";
 import { ROUTES, SITE_CONFIG } from "@/config/site";
 
-/** The extension's icon: a check on an indigo rounded square. */
 export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-7", className)}>
-      <rect width="32" height="32" rx="8" className="fill-primary" />
-      <path
-        d="M9.5 16.5l4.5 4.5 8.5-9.5"
-        fill="none"
-        stroke="white"
-        strokeWidth="3.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  // The pen stroke's gradient is found by its id, so every mark in the document needs its own. This is a client
+  // module because ids made on the server repeat from one page to the next, and the previous page's marks stay in
+  // the document, hidden, after a client-side navigation.
+  const gradientId = useId();
+
+  return <LogoArtwork gradientId={gradientId} aria-hidden="true" className={cn("size-7", className)} />;
 }
 
 export function Logo({ className }: { className?: string }) {
